@@ -1,0 +1,1440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Psychology for Everyone — Vaibhav Ranglani</title>
+  <meta name="description" content="University-level psychology on your phone. 9 modules, 38 recorded lessons, 8 total hours. Made in India, for Indian minds, by an Indian therapist." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FAF6F0;
+      --bg-alt: #F2EBE0;
+      --surface: #FFFFFF;
+      --ink: #1C1615;
+      --muted: #615853;
+      --line: #E5DBCE;
+      --accent: #6E1D2B;
+      --accent-dark: #4F131E;
+      --accent-soft: #F7ECEE;
+      --gold: #A67622;
+      --gold-soft: #F9F1DF;
+      --radius: 18px;
+      --max: 1120px;
+      --narrow: 780px;
+      --shadow-sm: 0 4px 16px rgba(28, 22, 21, 0.05);
+      --shadow-md: 0 14px 36px rgba(110, 29, 43, 0.10);
+      --shadow-lg: 0 22px 54px rgba(28, 22, 21, 0.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    img, video, iframe { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: 100%;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    .narrow {
+      max-width: var(--narrow);
+      margin: 0 auto;
+    }
+
+    /* SCROLL REVEAL */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.08s; }
+    .reveal-delay-2 { transition-delay: 0.16s; }
+    .reveal-delay-3 { transition-delay: 0.24s; }
+
+    /* STICKY HEADER */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(250, 246, 240, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(229, 219, 206, 0.85);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 24px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .nav-links a {
+      transition: color 0.15s ease;
+    }
+    .nav-links a:hover { color: var(--accent); }
+    @media (min-width: 900px) {
+      .nav-links { display: flex; }
+    }
+    .header-cta {
+      background: var(--accent);
+      color: #fff;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 999px;
+      transition: background 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+      white-space: nowrap;
+      box-shadow: 0 6px 16px rgba(110, 29, 43, 0.22);
+    }
+    .header-cta:hover {
+      background: var(--accent-dark);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 22px rgba(110, 29, 43, 0.28);
+    }
+
+    /* COMMON TYPOGRAPHY */
+    section { padding: 68px 0; position: relative; }
+    @media (min-width: 860px) { section { padding: 92px 0; } }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid rgba(110, 29, 43, 0.12);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    h1, h2, h3 { line-height: 1.12; letter-spacing: -0.025em; }
+    h2 {
+      font-size: clamp(28px, 4.2vw, 42px);
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+    .lead {
+      font-size: clamp(16px, 1.9vw, 18px);
+      color: var(--muted);
+    }
+
+    /* BUTTONS */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: linear-gradient(135deg, var(--accent) 0%, #862536 100%);
+      color: #fff;
+      font-size: 16.5px;
+      font-weight: 700;
+      padding: 16px 32px;
+      border-radius: 14px;
+      border: 0;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      box-shadow: 0 12px 26px rgba(110, 29, 43, 0.28);
+      width: 100%;
+      max-width: 360px;
+    }
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 34px rgba(110, 29, 43, 0.34);
+    }
+
+    /* HERO (Centered Stack) */
+    .hero {
+      padding: 56px 0 72px;
+      text-align: center;
+      background:
+        radial-gradient(600px circle at 85% 15%, rgba(166, 118, 34, 0.12), transparent 60%),
+        radial-gradient(560px circle at 10% 80%, rgba(110, 29, 43, 0.09), transparent 60%),
+        var(--bg);
+      border-bottom: 1px solid var(--line);
+    }
+    @media (min-width: 900px) {
+      .hero { padding: 72px 0 84px; }
+    }
+    .hero-grid {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 32px;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    .hero-copy { text-align: center; }
+    .hero h1 {
+      font-size: clamp(36px, 5.5vw, 58px);
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+    .hero h1 em {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-style: italic;
+      font-weight: 400;
+      color: var(--accent);
+      font-size: 1.08em;
+    }
+    .price-anchor {
+      font-size: clamp(16px, 1.9vw, 19px);
+      font-weight: 600;
+      color: var(--gold);
+      margin-bottom: 18px;
+    }
+    .hero-sub {
+      font-size: clamp(16px, 1.8vw, 18.5px);
+      color: var(--muted);
+      margin: 0 auto 26px;
+      max-width: 620px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    @media (min-width: 640px) {
+      .hero-actions {
+        flex-direction: row;
+        justify-content: center;
+        gap: 22px;
+      }
+      .hero-actions .btn { width: auto; }
+    }
+    .hero-link {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+      border-bottom: 1.5px solid var(--accent);
+      padding-bottom: 2px;
+      transition: color 0.15s ease;
+    }
+    .hero-link:hover { color: var(--accent); }
+    .hero-footnote {
+      font-size: 12.5px;
+      color: #827770;
+      margin-top: 12px;
+    }
+
+    /* HERO VISUAL / VIDEO */
+    .hero-visual {
+      position: relative;
+      width: 100%;
+      max-width: 680px;
+    }
+    .video-frame {
+      position: relative;
+      background: var(--surface);
+      padding: 10px;
+      border-radius: 22px;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--line);
+    }
+    .video-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 14px;
+      background: linear-gradient(145deg, #2B1218 0%, #6E1D2B 60%, #9E6F21 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      overflow: hidden;
+      color: #fff;
+      text-align: center;
+      padding: 20px;
+    }
+    .video-box iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+    .play-circle {
+      width: 64px;
+      height: 64px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.95);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.28);
+      animation: pulseRing 2.6s ease-in-out infinite;
+    }
+    @keyframes pulseRing {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255,255,255,0.45); }
+      50% { transform: scale(1.06); box-shadow: 0 0 0 14px rgba(255,255,255,0); }
+    }
+    .video-label { font-size: 15px; font-weight: 700; }
+    .video-sub { font-size: 12.5px; color: rgba(255,255,255,0.8); }
+
+    .stat-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .stat-pill {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 6px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+    .stat-pill strong {
+      display: block;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1.2;
+    }
+    .stat-pill span {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    /* SECTION 2: 4 REASONS */
+    .reasons-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-top: 34px;
+    }
+    @media (min-width: 740px) {
+      .reasons-grid { grid-template-columns: repeat(2, 1fr); gap: 22px; }
+    }
+    .reason-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+    .reason-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: rgba(110, 29, 43, 0.28);
+    }
+    .reason-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .reason-tag {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .reason-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+    }
+    .reason-card h3 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .reason-card p { font-size: 15px; color: var(--muted); }
+
+    /* SECTION 3: TRADITIONAL COMPARISON TABLE */
+    .comparison-wrap {
+      background: var(--bg-alt);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .comparison-wrap h2 {
+      font-size: clamp(24px, 3.6vw, 34px);
+      font-weight: 800;
+      line-height: 1.25;
+      max-width: 860px;
+    }
+    .comparison-lead {
+      font-size: 18px;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 28px;
+    }
+    .table-scroll {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: var(--shadow-md);
+      -webkit-overflow-scrolling: touch;
+    }
+    .cmp-table {
+      width: 100%;
+      min-width: 720px;
+      border-collapse: collapse;
+      font-size: 14px;
+      text-align: center;
+    }
+    .cmp-table th, .cmp-table td {
+      padding: 15px 14px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: middle;
+    }
+    .cmp-table tr:last-child td { border-bottom: 0; }
+    .cmp-table th:first-child, .cmp-table td:first-child {
+      text-align: left;
+      font-weight: 700;
+      color: var(--ink);
+      min-width: 165px;
+      background: #FCFAF6;
+    }
+    .cmp-table thead th {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--ink);
+      background: #F6F0E6;
+      padding: 18px 12px;
+    }
+    .cmp-table th.col-ours, .cmp-table td.col-ours {
+      background: #F9EFF1;
+      color: var(--accent-dark);
+      font-weight: 700;
+      border-left: 2px solid var(--accent);
+      border-right: 2px solid var(--accent);
+    }
+    .cmp-table thead th.col-ours {
+      background: var(--accent);
+      color: #FFFFFF;
+      border-top: 2px solid var(--accent);
+    }
+    .cmp-table tbody tr:last-child td.col-ours {
+      border-bottom: 2px solid var(--accent);
+    }
+    .sym-yes {
+      display: inline-grid;
+      place-items: center;
+      width: 24px; height: 24px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 800;
+    }
+    .sym-no {
+      display: inline-grid;
+      place-items: center;
+      width: 24px; height: 24px;
+      border-radius: 999px;
+      background: #EDE5DC;
+      color: #8A7E75;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .sym-mid {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .cmp-verdict {
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .cmp-table td.col-ours .cmp-verdict {
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .scroll-hint {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 8px;
+      text-align: right;
+    }
+    @media (min-width: 780px) {
+      .scroll-hint { display: none; }
+    }
+    .math-line {
+      margin-top: 24px;
+      text-align: center;
+      font-size: clamp(16px, 2vw, 19px);
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--gold-soft);
+      border: 1px solid rgba(166, 118, 34, 0.25);
+      padding: 14px 20px;
+      border-radius: 14px;
+    }
+
+    /* SECTION 4: MODULES */
+    .accordion {
+      margin-top: 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    details.module {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.2s ease;
+    }
+    details.module[open] {
+      border-color: rgba(110, 29, 43, 0.35);
+    }
+    details.module summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 18px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 16px;
+    }
+    details.module summary::-webkit-details-marker { display: none; }
+    .module-count {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      white-space: nowrap;
+      background: var(--bg);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .lesson-list {
+      border-top: 1px solid var(--line);
+      padding: 8px 22px 14px;
+    }
+    .lesson-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid #F3ECE2;
+      font-size: 14.5px;
+    }
+    .lesson-item:last-child { border-bottom: 0; }
+    .badge-free {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #fff;
+      background: var(--accent);
+      border: 0;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+    .badge-free:hover { background: var(--accent-dark); transform: scale(1.04); }
+    .badge-lock {
+      font-size: 12px;
+      color: #8E847C;
+      white-space: nowrap;
+    }
+
+    /* SECTION 5: OFFER */
+    .offer-card {
+      background: var(--surface);
+      border: 2px solid var(--accent);
+      border-radius: 24px;
+      padding: 40px 24px;
+      text-align: center;
+      max-width: 660px;
+      margin: 0 auto;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      overflow: hidden;
+    }
+    .offer-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 6px;
+      background: linear-gradient(90deg, var(--accent), var(--gold), var(--accent));
+    }
+    @media (min-width: 640px) {
+      .offer-card { padding: 52px 44px; }
+    }
+    .offer-price {
+      font-size: clamp(46px, 8vw, 64px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      margin: 12px 0 12px;
+      color: var(--ink);
+    }
+    .offer-price span {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0;
+    }
+    .coffee-math {
+      display: inline-block;
+      background: var(--gold-soft);
+      color: #704D11;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 999px;
+      margin-bottom: 26px;
+      border: 1px solid rgba(166, 118, 34, 0.25);
+    }
+    .offer-list {
+      list-style: none;
+      text-align: left;
+      max-width: 440px;
+      margin: 0 auto 30px;
+    }
+    .offer-list li {
+      padding: 9px 0;
+      border-bottom: 1px solid #F2EBE0;
+      font-size: 15.5px;
+      font-weight: 500;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+    .offer-list li:last-child { border-bottom: 0; }
+    .check {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      font-weight: 800;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .refund-note {
+      margin-top: 18px;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.55;
+      max-width: 480px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* SECTION 6: STORY WITH PHOTO */
+    .story-section {
+      background: var(--bg-alt);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 36px;
+      align-items: start;
+    }
+    @media (min-width: 880px) {
+      .story-grid {
+        grid-template-columns: 0.42fr 0.58fr;
+        gap: 52px;
+      }
+    }
+    .portrait-wrap {
+      position: relative;
+      max-width: 380px;
+      margin: 0 auto;
+    }
+    @media (min-width: 880px) {
+      .portrait-wrap { position: sticky; top: 96px; }
+    }
+    .portrait-card {
+      background: var(--surface);
+      padding: 10px;
+      border-radius: 22px;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-lg);
+    }
+    .portrait-card img {
+      width: 100%;
+      aspect-ratio: 4 / 4;
+      object-fit: cover;
+      object-position: center top;
+      border-radius: 14px;
+    }
+    .portrait-badge {
+      margin-top: 12px;
+      text-align: center;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 14px 16px;
+      border-radius: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+    .portrait-badge strong {
+      display: block;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+    .portrait-badge span {
+      display: block;
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .portrait-badge .ig-line {
+      margin-top: 6px;
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .host-intro {
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--muted);
+      padding: 12px 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      margin: 12px 0 18px;
+    }
+    .story-body p {
+      font-size: 15.5px;
+      line-height: 1.62;
+      color: var(--ink);
+      margin-bottom: 12px;
+    }
+
+    /* SECTION 7: FAQ */
+    details.faq {
+      border-bottom: 1px solid var(--line);
+    }
+    details.faq summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 20px 0;
+      font-weight: 700;
+      font-size: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      transition: color 0.15s ease;
+    }
+    details.faq summary:hover { color: var(--accent); }
+    details.faq summary::-webkit-details-marker { display: none; }
+    .faq-plus {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+      font-weight: 700;
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
+    }
+    details.faq[open] .faq-plus { transform: rotate(45deg); }
+    details.faq p {
+      padding-bottom: 20px;
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    /* FOOTER (Bold Burgundy) */
+    footer {
+      background: linear-gradient(145deg, #4F131E 0%, #6E1D2B 100%);
+      padding: 60px 0 48px;
+      text-align: center;
+      font-size: 13px;
+      color: rgba(255,255,255,0.78);
+    }
+    footer p { margin-bottom: 10px; }
+    .footer-contact {
+      max-width: 620px;
+      margin: 0 auto 36px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid rgba(255,255,255,0.18);
+    }
+    .footer-contact h3 {
+      font-size: clamp(22px, 3.6vw, 30px);
+      font-weight: 800;
+      color: #FFFFFF;
+      line-height: 1.25;
+      margin-bottom: 18px;
+    }
+    .contact-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #FFFFFF;
+      color: var(--accent-dark);
+      border: 0;
+      border-radius: 999px;
+      padding: 14px 28px;
+      font-size: 15.5px;
+      font-weight: 800;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.22);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+      max-width: 100%;
+    }
+    .contact-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 32px rgba(0,0,0,0.28);
+    }
+    .socials-heading {
+      font-size: 15px;
+      font-weight: 700;
+      color: #FCEACA;
+      margin-bottom: 14px;
+    }
+    .footer-socials {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 0 auto 30px;
+    }
+    .social-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #FFFFFF;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.25);
+      padding: 11px 20px;
+      border-radius: 999px;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+    .social-pill:hover {
+      background: rgba(255,255,255,0.22);
+      transform: translateY(-2px);
+    }
+    .social-pill svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    /* MODAL */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(28, 22, 21, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface);
+      border-radius: 18px;
+      max-width: 640px;
+      width: 100%;
+      padding: 24px;
+      position: relative;
+      box-shadow: var(--shadow-lg);
+    }
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      border: 0;
+      background: transparent;
+      font-size: 26px;
+      cursor: pointer;
+      color: var(--muted);
+    }
+    .modal h3 { font-size: 19px; margin-bottom: 14px; padding-right: 28px; }
+    .modal-placeholder {
+      background: var(--bg-alt);
+      border: 2px dashed #C9BCAE;
+      border-radius: 12px;
+      padding: 40px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .modal-iframe {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border: 0;
+      border-radius: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- STICKY HEADER -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="brand">Psychology for Everyone</a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#reasons">Why Enroll</a>
+        <a href="#syllabus">Watch Free</a>
+        <a href="#story">About</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a href="#enroll" class="header-cta js-checkout">Get Instant Access</a>
+    </div>
+  </header>
+
+  <!-- SECTION 1: HERO -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy reveal visible">
+        <div class="eyebrow">Made in India, for Indian minds, by an Indian therapist</div>
+        <h1>University-Level <em>Psychology</em> on Your Phone</h1>
+        <div class="price-anchor">(for less than a cup of coffee*)</div>
+        <p class="hero-sub">Before you spend ₹3,00,000 and 3 years on a degree, take an 8-hour test drive of the real science taught in BA and MA psychology courses at top universities.</p>
+
+        <div class="hero-actions">
+          <a href="#enroll" class="btn js-checkout">Get Instant Access for ₹2,999</a>
+          <a href="#syllabus" class="hero-link">Watch what's inside &darr;</a>
+        </div>
+        <p class="hero-footnote">*₹79 per lesson across 38 recorded lessons.</p>
+      </div>
+
+      <div class="hero-visual reveal visible reveal-delay-1">
+        <div class="video-frame">
+          <div class="video-box" id="introVideoBox">
+            <div class="play-circle" aria-hidden="true">&#9658;</div>
+            <div class="video-label">Intro Video Placeholder</div>
+            <div class="video-sub">90-second announcement video goes here</div>
+          </div>
+        </div>
+        <div class="stat-strip">
+          <div class="stat-pill"><strong>9</strong><span>Modules</span></div>
+          <div class="stat-pill"><strong>38</strong><span>Lessons</span></div>
+          <div class="stat-pill"><strong>8 hrs</strong><span>Total</span></div>
+          <div class="stat-pill"><strong>₹79</strong><span>Per Lesson</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: 4 REASONS PEOPLE ENROLL -->
+  <section id="reasons">
+    <div class="container">
+      <div class="reveal">
+        <div class="eyebrow">4 Reasons People Enroll In This</div>
+        <h2>8 Hours of Real Psychology That Saves Years of Misinformation and Guesswork</h2>
+      </div>
+      <div class="reasons-grid">
+        <div class="reason-card reveal reveal-delay-1">
+          <div class="reason-head">
+            <div class="reason-tag">01 &middot; Before Your Degree</div>
+            <div class="reason-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+            </div>
+          </div>
+          <h3>Check if you like psychology before spending ₹3 lakhs</h3>
+          <p>Test-drive the real university-level syllabus on your phone before locking into a 3-year degree and lakhs in college fees.</p>
+        </div>
+
+        <div class="reason-card reveal reveal-delay-2">
+          <div class="reason-head">
+            <div class="reason-tag">02 &middot; Zero Social Media Nonsense</div>
+            <div class="reason-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
+            </div>
+          </div>
+          <h3>Real science over 30-second Reels made for likes</h3>
+          <p>Understand the human mind and behavior from actual psychological research, free of pop-psychology buzzwords.</p>
+        </div>
+
+        <div class="reason-card reveal reveal-delay-1">
+          <div class="reason-head">
+            <div class="reason-tag">03 &middot; During BA &amp; MA</div>
+            <div class="reason-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            </div>
+          </div>
+          <h3>Revise concepts alongside your books</h3>
+          <p>Clear up dense topics right before exams, between college lectures, or while reading your bachelor's and master's textbooks.</p>
+        </div>
+
+        <div class="reason-card reveal reveal-delay-2">
+          <div class="reason-head">
+            <div class="reason-tag">04 &middot; Access Anywhere 24/7</div>
+            <div class="reason-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+            </div>
+          </div>
+          <h3>Watch in a cab, Mumbai local, or metro</h3>
+          <p>Core BA and MA concepts compressed into 8 structured hours, accessible 24/7 wherever you go.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: ON-BRAND WARM COMPARISON -->
+  <section class="comparison-wrap" id="compare">
+    <div class="container">
+      <div class="reveal">
+        <div class="eyebrow">Fair Question</div>
+        <h2>&ldquo;But Vaibhav, I can learn all of this on YouTube, Instagram Reels, or buy the books myself. Why enroll in your course?&rdquo;</h2>
+        <p class="comparison-lead">Sure. Let's do some math.</p>
+      </div>
+
+      <div class="table-scroll reveal">
+        <table class="cmp-table">
+          <thead>
+            <tr>
+              <th>Metric</th>
+              <th>3-Year Degree</th>
+              <th>Textbooks</th>
+              <th>YouTube &amp; Reels</th>
+              <th>AI Chatbots</th>
+              <th class="col-ours">Psychology for Everyone</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Money</td>
+              <td>₹3,00,000+</td>
+              <td>₹3,000&ndash;₹6,000</td>
+              <td>Free</td>
+              <td>Free&ndash;₹1,700/mo</td>
+              <td class="col-ours">₹2,999 one-time</td>
+            </tr>
+            <tr>
+              <td>Time</td>
+              <td>3 years</td>
+              <td>6&ndash;12 months</td>
+              <td>Endless scrolling</td>
+              <td>Hit or miss</td>
+              <td class="col-ours">8 hours</td>
+            </tr>
+            <tr>
+              <td>Structured Sequence</td>
+              <td><span class="sym-yes">&#10003;</span></td>
+              <td><span class="sym-mid">Dense</span></td>
+              <td><span class="sym-no">&#10007;</span></td>
+              <td><span class="sym-no">&#10007;</span></td>
+              <td class="col-ours"><span class="sym-yes">&#10003;</span></td>
+            </tr>
+            <tr>
+              <td>Indian Context</td>
+              <td><span class="sym-yes">&#10003;</span></td>
+              <td><span class="sym-no">&#10007;</span></td>
+              <td><span class="sym-no">&#10007;</span></td>
+              <td><span class="sym-mid">Generic</span></td>
+              <td class="col-ours"><span class="sym-yes">&#10003;</span></td>
+            </tr>
+            <tr>
+              <td>Plain Language</td>
+              <td><span class="sym-mid">Varies</span></td>
+              <td><span class="sym-no">&#10007;</span></td>
+              <td><span class="sym-yes">&#10003;</span></td>
+              <td><span class="sym-yes">&#10003;</span></td>
+              <td class="col-ours"><span class="sym-yes">&#10003;</span></td>
+            </tr>
+            <tr>
+              <td>No Misinformation</td>
+              <td><span class="sym-yes">&#10003;</span></td>
+              <td><span class="sym-yes">&#10003;</span></td>
+              <td><span class="sym-no">&#10007;</span></td>
+              <td><span class="sym-no">&#10007;</span></td>
+              <td class="col-ours"><span class="sym-yes">&#10003;</span></td>
+            </tr>
+            <tr>
+              <td>The Verdict</td>
+              <td><div class="cmp-verdict">Great if you want a degree. Expensive way to find out you hate statistics.</div></td>
+              <td><div class="cmp-verdict">Brilliant cure for insomnia. Terrible if you wanted plain English.</div></td>
+              <td><div class="cmp-verdict">3 facts about Freud and 5 ways to diagnose your ex.</div></td>
+              <td><div class="cmp-verdict">Confident, polite, and occasionally invents the psychology.</div></td>
+              <td class="col-ours"><div class="cmp-verdict">Real science in plain words. Open 24/7 on your phone.</div></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="scroll-hint">Swipe sideways to compare &rarr;</div>
+
+      <p class="math-line reveal">38 lessons. ₹2,999 total. That is ₹79 per lesson. Less than a cup of caf&eacute; coffee, and it actually keeps you awake.</p>
+    </div>
+  </section>
+
+  <!-- SECTION 4: SYLLABUS ACCORDION -->
+  <section id="syllabus">
+    <div class="container narrow">
+      <div class="reveal">
+        <div class="eyebrow">Full Curriculum &middot; 3 Free Previews</div>
+        <h2>Okay, umm... so what do I get in Psychology for Everyone?</h2>
+        <p class="lead">Here is the exact syllabus. Core BA and MA topics in one clean sequence. Watch the 3 free previews.</p>
+      </div>
+
+      <div class="accordion reveal">
+        <details class="module" open>
+          <summary><span>1. Foundations &amp; Biological Basis</span><span class="module-count">6 lessons</span></summary>
+          <div class="lesson-list">
+            <div class="lesson-item"><span>01. What is Psychology &amp; Its History</span><button class="badge-free" data-lesson="1" data-title="01. What is Psychology & Its History">Free Preview</button></div>
+            <div class="lesson-item"><span>02. Research Methods and Goals</span><span class="badge-lock">Locked</span></div>
+            <div class="lesson-item"><span>03. Neurons (Biological Psychology)</span><button class="badge-free" data-lesson="3" data-title="03. Neurons (Biological Psychology)">Free Preview</button></div>
+            <div class="lesson-item"><span>04. Endocrine System &amp; Hormones</span><span class="badge-lock">Locked</span></div>
+            <div class="lesson-item"><span>05. Nervous System</span><span class="badge-lock">Locked</span></div>
+            <div class="lesson-item"><span>06. Human Brain</span><button class="badge-free" data-lesson="6" data-title="06. Human Brain">Free Preview</button></div>
+          </div>
+        </details>
+
+        <details class="module">
+          <summary><span>2. Sensation &amp; Perception</span><span class="module-count">2 lessons</span></summary>
+          <div class="lesson-list">
+            <div class="lesson-item"><span>07. Sensation and Attention</span><span class="badge-lock">Locked</span></div>
+            <div class="lesson-item"><span>08. Perception</span><span class="badge-lock">Locked</span></div>
+          </div>
+        </details>
+
+        <details class="module">
+          <summary><span>3. Learning &amp; Memory</span><span class="module-count">5 lessons</span></summary>
+          <div class="lesson-list">
+            <div class="lesson-item"><span>09. Classical Conditioning</span><span class="badge-lock">Locked</span></div>
+            <div class="lesson-item"><span>10. Operant Conditioning</span><span class="badge-lock">Locked</span></div>
+            <div class="lesson-item"><span>11. Social Learning</span><span class="badge-lock">Locked</span></div>
+            <div class="lesson-item"><span>12. Memory</span><span class="badge-lock">Locked</span></div>
+            <div class="lesson-item"><span>13. Remembering and Forgetting</span><span class="badge-lock">Locked</span></div>
+          </div>
+        </details>
+
+        <details class="module">
+          <summary><span>4. Cognition, Language &amp; Intelligence</span><span class="module-count">4 lessons</span></summary>
+          <div class="lesson-list">
+            <div class="lesson-item"><span>14. Thinking</span><span class="badge-lock">Locked</span></div>
+            <div class="lesson-item"><span>15. Language</span><span class="badge-lock">Locked</span></div>
+            <div class="lesson-item"><span>16. Intelligence (Cognitive Psychology)</span><span class="badge-lock">Locked</span></div>
+            <div class="lesson-item"><span>17. Individual Differences in Intelligence</span><span class="badge-lock">Locked</span></div>
+          </div>
+        </details>
+
+        <details class="module">
+          <summary><span>5. Developmental Psychology</span><span class="module-count">3 lessons</span></summary>
+          <div class="lesson-list">
+            <div class="lesson-item"><span>18. Cognitive Development</span><span class="badge-lock">Locked</span></div>
+            <div class="lesson-item"><span>19. Emotional and Moral Development</span><span class="badge-lock">Locked</span></div>
+            <div class="lesson-item"><span>20. Psychosocial Development</span><span class="badge-lock">Locked</span></div>
+          </div>
+        </details>
+
+        <details class="module">
+          <summary><span>6. Motivation, Emotion &amp; Stress</span><span class="module-count">4 lessons</span></summary>
+          <div class="lesson-list">
+            <div class="lesson-item"><span>21. Motivation</span><span class="badge-lock">Locked</span></div>
+            <div class="lesson-item"><span>22. Emotions</span><span class="badge-lock">Locked</span></div>
+            <div class="lesson-item"><span>23. Theories of Emotions</span><span class="badge-lock">Locked</span></div>
+            <div class="lesson-item"><span>24. Stress</span><span class="badge-lock">Locked</span></div>
+          </div>
+        </details>
+
+        <details class="module">
+          <summary><span>7. Social Psychology</span><span class="module-count">4 lessons</span></summary>
+          <div class="lesson-list">
+            <div class="lesson-item"><span>25. Social Thinking</span><span class="badge-lock">Locked</span></div>
+            <div class="lesson-item"><span>26. Social Influence</span><span class="badge-lock">Locked</span></div>
+            <div class="lesson-item"><span>27. Prejudice and Discrimination</span><span class="badge-lock">Locked</span></div>
+            <div class="lesson-item"><span>28. Aggression and Altruism</span><span class="badge-lock">Locked</span></div>
+          </div>
+        </details>
+
+        <details class="module">
+          <summary><span>8. Personality Psychology</span><span class="module-count">2 lessons</span></summary>
+          <div class="lesson-list">
+            <div class="lesson-item"><span>29. Freud and Maslow</span><span class="badge-lock">Locked</span></div>
+            <div class="lesson-item"><span>30. Measuring Personality</span><span class="badge-lock">Locked</span></div>
+          </div>
+        </details>
+
+        <details class="module">
+          <summary><span>9. Abnormal Psychology &amp; Therapies</span><span class="module-count">8 lessons</span></summary>
+          <div class="lesson-list">
+            <div class="lesson-item"><span>31. Classifying Disorders</span><span class="badge-lock">Locked</span></div>
+            <div class="lesson-item"><span>32. OCD and Anxiety</span><span class="badge-lock">Locked</span></div>
+            <div class="lesson-item"><span>33. Mood Disorders</span><span class="badge-lock">Locked</span></div>
+            <div class="lesson-item"><span>34. PTSD</span><span class="badge-lock">Locked</span></div>
+            <div class="lesson-item"><span>35. Schizophrenia</span><span class="badge-lock">Locked</span></div>
+            <div class="lesson-item"><span>36. Psychotherapies Part 1</span><span class="badge-lock">Locked</span></div>
+            <div class="lesson-item"><span>37. Psychotherapies Part 2</span><span class="badge-lock">Locked</span></div>
+            <div class="lesson-item"><span>38. Biomedical Therapies</span><span class="badge-lock">Locked</span></div>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: OFFER CARD -->
+  <section id="enroll" style="padding-top: 12px;">
+    <div class="container">
+      <div class="offer-card reveal">
+        <h2>Get Full Access Instantly</h2>
+        <div class="offer-price">₹2,999 <span>one-time</span></div>
+        <div class="coffee-math">₹2,999 &divide; 38 lessons = ₹79 per lesson. (How much does a caf&eacute; coffee cost again?)</div>
+
+        <ul class="offer-list">
+          <li><span class="check">&#10003;</span><span>9 core university modules</span></li>
+          <li><span class="check">&#10003;</span><span>38 recorded video lessons (8 total hours)</span></li>
+          <li><span class="check">&#10003;</span><span>Watch 24/7 on your phone or laptop</span></li>
+          <li><span class="check">&#10003;</span><span>Built for BA and MA revision or degree testing</span></li>
+          <li><span class="check">&#10003;</span><span>Made in India with Indian context</span></li>
+        </ul>
+
+        <a href="#" class="btn js-checkout">Get Instant Access for ₹2,999</a>
+
+        <p class="refund-note">As a small independent course, we do not offer refunds once full access is granted. We opened 3 full lessons for free so you can check the teaching style first. For any payment or access glitch, write to <a href="mailto:speaktovranglani@gmail.com" style="text-decoration:underline;color:var(--ink);">speaktovranglani@gmail.com</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6: STORY + PORTRAIT -->
+  <section class="story-section" id="story">
+    <div class="container story-grid">
+      <div class="portrait-wrap reveal">
+        <div class="portrait-card">
+          <img src="vaibhav.jpg" alt="Vaibhav Ranglani, therapist and creator of Psychology for Everyone" />
+        </div>
+        <div class="portrait-badge">
+          <strong>Vaibhav Ranglani</strong>
+          <span>BA Psychology, Sociology, Economics</span>
+          <span>MA Psychology (Clinical)</span>
+          <span class="ig-line">40K+ community on Instagram (@no.bs.psychologist_)</span>
+        </div>
+      </div>
+
+      <div class="reveal reveal-delay-1">
+        <div class="eyebrow">Meet Your Instructor</div>
+        <h2>Story behind these lectures</h2>
+        <div class="host-intro">
+          My name is Vaibhav. I have a BA in Psychology, Sociology, and Economics and an MA Psychology (Clinical). I spent 9 months training at Regional Mental Hospital Thane, have done 500+ private therapy sessions with clients across age groups and countries, and these days I run my private practice, train students and therapists in therapy skills, and share no-nonsense psychology with a 40K+ community on Instagram (@no.bs.psychologist_).
+        </div>
+        <div class="story-body">
+          <p>I recorded these 38 lectures during my college days in Bangalore, long before ChatGPT existed. Our textbooks were full of American examples, so I taught the same ideas the way I would explain them to a friend after class, switching naturally between Hindi and English.</p>
+          <p>I built the entire 8-hour foundation myself for my classmates and juniors. A few months later, my hard drive crashed and I lost all 38 videos before I could even launch them.</p>
+          <p>I shifted to Mumbai for my master's, worked at Regional Mental Hospital Thane, started my private practice working with clients across the globe, trained students and therapists, and became known as that &ldquo;Google Meet wala therapist&rdquo; through @no.bs.psychologist_.</p>
+          <p>Then one day, while experimenting with AI coding, I recovered some of the lost files. The rest turned up on my Google Drive. With influencers spreading misinformation on Reels, it felt like the right moment to bring real, science-backed psychology to Indian learners at an affordable fee.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 7: FAQ -->
+  <section class="faq-section" id="faq">
+    <div class="container narrow">
+      <div class="reveal">
+        <div class="eyebrow">Good to Know</div>
+        <h2>Frequently Asked Questions</h2>
+      </div>
+      <div style="margin-top:20px;" class="reveal">
+        <details class="faq">
+          <summary><span>1. What language are the lectures in?</span><span class="faq-plus">+</span></summary>
+          <p>Simple Hinglish, switching naturally between English and Hindi, just like a college senior explaining things after class.</p>
+        </details>
+        <details class="faq">
+          <summary><span>2. Do I get a certificate or RCI/NCAHP license?</span><span class="faq-plus">+</span></summary>
+          <p>No. This is an independent educational course, not a university degree, credit, or RCI/NCAHP registration.</p>
+        </details>
+        <details class="faq">
+          <summary><span>3. Is this therapy or medical advice?</span><span class="faq-plus">+</span></summary>
+          <p>No. It teaches academic psychology concepts only. If you or someone you know needs immediate mental health support in India, please call Tele-MANAS at 14416 (free, 24/7).</p>
+        </details>
+        <details class="faq">
+          <summary><span>4. How long do I have access?</span><span class="faq-plus">+</span></summary>
+          <p>24/7 access on your phone or laptop after your one-time ₹2,999 payment. Watch all 8 hours in a weekend or over 8 days at 1 hour a day.</p>
+        </details>
+        <details class="faq">
+          <summary><span>5. What is the refund policy?</span><span class="faq-plus">+</span></summary>
+          <p>As a small independent course, we do not offer refunds once full access is granted. We opened 3 full lessons for free so you can check the teaching style first. For any payment or access glitch, write to speaktovranglani@gmail.com.</p>
+        </details>
+        <details class="faq">
+          <summary><span>6. Do I need a psychology background to understand this?</span><span class="faq-plus">+</span></summary>
+          <p>No. The lessons start from the very basics and build step by step. If you can follow a normal conversation, you can follow this course.</p>
+        </details>
+        <details class="faq">
+          <summary><span>7. Is this enough to crack CUET PG, NET, or college exams?</span><span class="faq-plus">+</span></summary>
+          <p>No. This is a conceptual foundation, not an exam-prep batch with mock tests or PYQs. Use it to understand the core ideas faster alongside your textbooks and exam practice.</p>
+        </details>
+        <details class="faq">
+          <summary><span>8. How is the course structured and how long does it take?</span><span class="faq-plus">+</span></summary>
+          <p>There are 9 modules and 38 recorded lessons totaling 8 hours. Watch 1 hour a day and finish in 8 days, or binge the whole thing in a weekend.</p>
+        </details>
+        <details class="faq">
+          <summary><span>9. Can I watch this on my phone while commuting?</span><span class="faq-plus">+</span></summary>
+          <p>Yes. Every lesson works smoothly on both mobile and laptop, 24/7. Watch on a cab ride, metro, or local train whenever you have a few spare minutes.</p>
+        </details>
+        <details class="faq">
+          <summary><span>10. Are there any live classes or doubt-clearing sessions?</span><span class="faq-plus">+</span></summary>
+          <p>These are self-paced recorded lectures, but you are always welcome to join my WhatsApp community for live lectures and email me anytime with your doubts. I will do my best to help you out. We are also launching free live classes and lectures as a bonus for enrolled students very soon.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-contact">
+        <h3>Got any questions, queries, or facing any issues?</h3>
+        <a href="mailto:speaktovranglani@gmail.com" class="contact-btn">Email me at speaktovranglani@gmail.com</a>
+      </div>
+      <div class="socials-heading">Check out my socials for more</div>
+      <div class="footer-socials" aria-label="Social links">
+        <a href="https://www.instagram.com/no.bs.psychologist_/" target="_blank" rel="noopener noreferrer" class="social-pill">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          Instagram
+        </a>
+        <a href="https://www.linkedin.com/in/vaibhavranglani/" target="_blank" rel="noopener noreferrer" class="social-pill">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          LinkedIn
+        </a>
+        <a href="https://www.youtube.com/@vaibhavranglani" target="_blank" rel="noopener noreferrer" class="social-pill">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+          YouTube
+        </a>
+      </div>
+      <p><strong style="color:#fff;">Psychology for Everyone</strong> by Vaibhav Ranglani</p>
+      <p>Educational course only. Not therapy, medical advice, university credit, or RCI/NCAHP registration. India crisis helpline: Tele-MANAS 14416 (free, 24/7).</p>
+    </div>
+  </footer>
+
+  <!-- PREVIEW MODAL -->
+  <div class="modal-backdrop" id="previewModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <button class="modal-close" id="modalClose" aria-label="Close preview">&times;</button>
+      <h3 id="modalTitle">Free Preview</h3>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    // === WIRE YOUR LIVE LINKS HERE ===
+    const CHECKOUT_URL = '';
+    const INTRO_VIDEO_URL = '';
+    const PREVIEW_URLS = {
+      1: '',
+      3: '',
+      6: ''
+    };
+    // =================================
+
+    // Scroll reveal animations
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Intro video embed if set
+    if (INTRO_VIDEO_URL) {
+      const box = document.getElementById('introVideoBox');
+      box.innerHTML = `<iframe src="${INTRO_VIDEO_URL}" allowfullscreen loading="lazy" title="Course intro video"></iframe>`;
+    }
+
+    // Checkout links
+    document.querySelectorAll('.js-checkout').forEach(btn => {
+      if (CHECKOUT_URL) {
+        btn.setAttribute('href', CHECKOUT_URL);
+        btn.setAttribute('target', '_blank');
+        btn.setAttribute('rel', 'noopener noreferrer');
+      } else {
+        btn.addEventListener('click', (e) => {
+          const href = btn.getAttribute('href');
+          if (!href || href === '#') {
+            e.preventDefault();
+            alert('Checkout link will be connected right here before launch.');
+          }
+        });
+      }
+    });
+
+    // Free preview modal
+    const modal = document.getElementById('previewModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalBody = document.getElementById('modalBody');
+    const modalClose = document.getElementById('modalClose');
+
+    document.querySelectorAll('.badge-free').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.lesson;
+        modalTitle.textContent = btn.dataset.title;
+        const url = PREVIEW_URLS[id];
+        if (url) {
+          modalBody.innerHTML = `<iframe class="modal-iframe" src="${url}" allowfullscreen loading="lazy"></iframe>`;
+        } else {
+          modalBody.innerHTML = `<div class="modal-placeholder">Free preview video for Lesson 0${id} will play here once connected.</div>`;
+        }
+        modal.classList.add('open');
+      });
+    });
+
+    function closeModal() {
+      modal.classList.remove('open');
+      modalBody.innerHTML = '';
+    }
+    modalClose.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+  </script>
+</body>
+</html>
