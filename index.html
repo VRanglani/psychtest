@@ -413,19 +413,47 @@
       overflow-x: auto;
       background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: 18px;
+      border-radius: 14px;
       box-shadow: var(--shadow-md);
       -webkit-overflow-scrolling: touch;
+      position: relative;
     }
     .cmp-table {
       width: 100%;
-      min-width: 720px;
+      min-width: 620px;
       border-collapse: collapse;
-      font-size: 14px;
+      font-size: 13px;
       text-align: center;
     }
+    @media (max-width: 779px) {
+      .cmp-table {
+        min-width: 540px;
+        font-size: 11px;
+      }
+      .cmp-table th, .cmp-table td {
+        padding: 9px 6px;
+      }
+      .cmp-table th:first-child, .cmp-table td:first-child {
+        min-width: 88px;
+        max-width: 96px;
+        padding-left: 8px;
+        padding-right: 6px;
+        font-size: 11px;
+      }
+      .cmp-table thead th {
+        font-size: 11px;
+        padding: 10px 6px;
+      }
+      .sym-yes, .sym-no {
+        width: 18px;
+        height: 18px;
+        font-size: 10px;
+      }
+      .sym-mid { font-size: 10.5px; }
+      .cmp-verdict { font-size: 10.5px; line-height: 1.3; }
+    }
     .cmp-table th, .cmp-table td {
-      padding: 15px 14px;
+      padding: 13px 12px;
       border-bottom: 1px solid var(--line);
       vertical-align: middle;
     }
@@ -434,20 +462,16 @@
       text-align: left;
       font-weight: 700;
       color: var(--ink);
-      min-width: 150px;
+      min-width: 140px;
       background: #FCFAF6;
       position: sticky;
       left: 0;
       z-index: 2;
-      box-shadow: 2px 0 6px rgba(28, 22, 21, 0.04);
+      box-shadow: 2px 0 6px rgba(28, 22, 21, 0.06);
     }
-    @media (max-width: 779px) {
-      .table-scroll { display: none; }
-      .scroll-hint { display: none; }
-    }
-    /* Mobile 2-column selector chart (Calendly / NeetoCal style) */
+    /* Hide mobile tabs — use one unified sticky-column chart everywhere */
     .cmp-mobile {
-      display: block;
+      display: none !important;
     }
     @media (min-width: 780px) {
       .cmp-mobile { display: none; }
