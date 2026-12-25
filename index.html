@@ -134,16 +134,16 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-size: 10px;
+      font-size: 9px;
       font-weight: 600;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.04em;
       text-transform: uppercase;
       color: var(--accent);
       background: transparent;
-      border: 1px solid rgba(110, 29, 43, 0.22);
-      padding: 4px 10px;
+      border: 1px solid rgba(110, 29, 43, 0.18);
+      padding: 3px 9px;
       border-radius: 999px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     h1, h2, h3 { line-height: 1.12; letter-spacing: -0.025em; }
@@ -445,58 +445,93 @@
       .table-scroll { display: none; }
       .scroll-hint { display: none; }
     }
+    /* Mobile 2-column selector chart (Calendly / NeetoCal style) */
     .cmp-mobile {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
+      display: block;
     }
     @media (min-width: 780px) {
       .cmp-mobile { display: none; }
     }
-    .cmp-m-card {
+    .cmp-tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .cmp-tabs::-webkit-scrollbar { display: none; }
+    .cmp-tab {
+      flex: 0 0 auto;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--muted);
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .cmp-tab.active {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+    .cmp-m-table-wrap {
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: 14px;
-      padding: 16px;
-      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
     }
-    .cmp-m-card.ours {
-      background: linear-gradient(135deg, var(--accent) 0%, #521420 100%);
-      color: #fff;
-      border-color: transparent;
-    }
-    .cmp-m-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 10px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid var(--line);
-    }
-    .cmp-m-card.ours .cmp-m-head { border-bottom-color: rgba(255,255,255,0.22); }
-    .cmp-m-title { font-size: 16px; font-weight: 800; }
-    .cmp-m-price { font-size: 12.5px; font-weight: 700; color: var(--gold); }
-    .cmp-m-card.ours .cmp-m-price { color: #FCEACA; }
-    .cmp-m-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px 12px;
+    .cmp-m-table {
+      width: 100%;
+      border-collapse: collapse;
       font-size: 12.5px;
-      margin-bottom: 10px;
+      text-align: center;
     }
-    .cmp-m-item { display: flex; justify-content: space-between; align-items: center; color: var(--muted); }
-    .cmp-m-card.ours .cmp-m-item { color: rgba(255,255,255,0.9); }
-    .cmp-m-verdict {
-      font-size: 13px;
-      font-weight: 600;
+    .cmp-m-table th, .cmp-m-table td {
+      padding: 12px 8px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: middle;
+    }
+    .cmp-m-table tr:last-child td { border-bottom: 0; }
+    .cmp-m-table th:first-child, .cmp-m-table td:first-child {
+      text-align: left;
+      font-weight: 700;
       color: var(--ink);
-      padding-top: 8px;
-      border-top: 1px dashed var(--line);
+      width: 36%;
+      padding-left: 12px;
+      background: #FCFAF6;
     }
-    .cmp-m-card.ours .cmp-m-verdict {
-      color: #FCEACA;
-      border-top-color: rgba(255,255,255,0.25);
+    .cmp-m-table thead th {
+      font-size: 12px;
+      font-weight: 800;
+      background: #F6F0E6;
+      color: var(--ink);
+    }
+    .cmp-m-table th.col-ours, .cmp-m-table td.col-ours {
+      background: #F9EFF1;
+      color: var(--accent-dark);
+      font-weight: 700;
+      border-left: 2px solid var(--accent);
+      border-right: 2px solid var(--accent);
+    }
+    .cmp-m-table thead th.col-ours {
+      background: var(--accent);
+      color: #fff;
+    }
+    .cmp-m-verdict-text {
+      font-size: 11.5px;
+      line-height: 1.4;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .cmp-m-table td.col-ours .cmp-m-verdict-text {
+      color: var(--accent);
+      font-weight: 700;
     }
     .cmp-table thead th {
       font-size: 13.5px;
@@ -1173,76 +1208,61 @@
       </div>
       <div class="scroll-hint">Swipe sideways to compare &rarr;</div>
 
-      <!-- Mobile-friendly zero-scroll comparison -->
+      <!-- Mobile 2-column selector chart (Calendly / NeetoCal pattern) -->
       <div class="cmp-mobile">
-        <div class="cmp-m-card">
-          <div class="cmp-m-head">
-            <span class="cmp-m-title">3-Year Degree</span>
-            <span class="cmp-m-price">₹3,00,000+ &middot; 3 yrs</span>
-          </div>
-          <div class="cmp-m-grid">
-            <div class="cmp-m-item"><span>Structured</span><span class="sym-yes">&#10003;</span></div>
-            <div class="cmp-m-item"><span>Indian context</span><span class="sym-yes">&#10003;</span></div>
-            <div class="cmp-m-item"><span>Plain language</span><span class="sym-mid">Varies</span></div>
-            <div class="cmp-m-item"><span>No myths</span><span class="sym-yes">&#10003;</span></div>
-          </div>
-          <div class="cmp-m-verdict">Great if you want a degree. Expensive way to find out you hate statistics.</div>
+        <div class="cmp-tabs" role="tablist" aria-label="Compare against">
+          <button class="cmp-tab active" data-alt="degree" role="tab" aria-selected="true">3-Year Degree</button>
+          <button class="cmp-tab" data-alt="books" role="tab" aria-selected="false">Textbooks</button>
+          <button class="cmp-tab" data-alt="reels" role="tab" aria-selected="false">YouTube &amp; Reels</button>
+          <button class="cmp-tab" data-alt="ai" role="tab" aria-selected="false">AI Chatbots</button>
         </div>
-
-        <div class="cmp-m-card">
-          <div class="cmp-m-head">
-            <span class="cmp-m-title">Textbooks</span>
-            <span class="cmp-m-price">₹3,000&ndash;₹6,000 &middot; 6&ndash;12 mos</span>
-          </div>
-          <div class="cmp-m-grid">
-            <div class="cmp-m-item"><span>Structured</span><span class="sym-mid">Dense</span></div>
-            <div class="cmp-m-item"><span>Indian context</span><span class="sym-no">&#10007;</span></div>
-            <div class="cmp-m-item"><span>Plain language</span><span class="sym-no">&#10007;</span></div>
-            <div class="cmp-m-item"><span>No myths</span><span class="sym-yes">&#10003;</span></div>
-          </div>
-          <div class="cmp-m-verdict">Brilliant cure for insomnia. Terrible if you wanted plain English.</div>
-        </div>
-
-        <div class="cmp-m-card">
-          <div class="cmp-m-head">
-            <span class="cmp-m-title">YouTube &amp; Reels</span>
-            <span class="cmp-m-price">Free &middot; Endless</span>
-          </div>
-          <div class="cmp-m-grid">
-            <div class="cmp-m-item"><span>Structured</span><span class="sym-no">&#10007;</span></div>
-            <div class="cmp-m-item"><span>Indian context</span><span class="sym-no">&#10007;</span></div>
-            <div class="cmp-m-item"><span>Plain language</span><span class="sym-yes">&#10003;</span></div>
-            <div class="cmp-m-item"><span>No myths</span><span class="sym-no">&#10007;</span></div>
-          </div>
-          <div class="cmp-m-verdict">3 facts about Freud and 5 ways to diagnose your ex.</div>
-        </div>
-
-        <div class="cmp-m-card">
-          <div class="cmp-m-head">
-            <span class="cmp-m-title">AI Chatbots</span>
-            <span class="cmp-m-price">Free&ndash;₹1,700/mo</span>
-          </div>
-          <div class="cmp-m-grid">
-            <div class="cmp-m-item"><span>Structured</span><span class="sym-no">&#10007;</span></div>
-            <div class="cmp-m-item"><span>Indian context</span><span class="sym-mid">Generic</span></div>
-            <div class="cmp-m-item"><span>Plain language</span><span class="sym-yes">&#10003;</span></div>
-            <div class="cmp-m-item"><span>No myths</span><span class="sym-no">&#10007;</span></div>
-          </div>
-          <div class="cmp-m-verdict">Confident, polite, and occasionally invents the psychology.</div>
-        </div>
-
-        <div class="cmp-m-card ours">
-          <div class="cmp-m-head">
-            <span class="cmp-m-title">Psychology for Everyone</span>
-            <span class="cmp-m-price">₹2,999 &middot; 8 hrs</span>
-          </div>
-          <div class="cmp-m-grid">
-            <div class="cmp-m-item"><span>Structured</span><span class="sym-yes" style="background:#fff;color:#6E1D2B;">&#10003;</span></div>
-            <div class="cmp-m-item"><span>Indian context</span><span class="sym-yes" style="background:#fff;color:#6E1D2B;">&#10003;</span></div>
-            <div class="cmp-m-item"><span>Plain language</span><span class="sym-yes" style="background:#fff;color:#6E1D2B;">&#10003;</span></div>
-            <div class="cmp-m-item"><span>No myths</span><span class="sym-yes" style="background:#fff;color:#6E1D2B;">&#10003;</span></div>
-          </div>
-          <div class="cmp-m-verdict">Real science in plain words. Open 24/7 on your phone.</div>
+        <div class="cmp-m-table-wrap">
+          <table class="cmp-m-table">
+            <thead>
+              <tr>
+                <th>Metric</th>
+                <th id="cmpAltName">3-Year Degree</th>
+                <th class="col-ours">This Course</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Money</td>
+                <td id="cmpAltMoney">₹3,00,000+</td>
+                <td class="col-ours">₹2,999</td>
+              </tr>
+              <tr>
+                <td>Time</td>
+                <td id="cmpAltTime">3 years</td>
+                <td class="col-ours">8 hours</td>
+              </tr>
+              <tr>
+                <td>Structured</td>
+                <td id="cmpAltStruct"><span class="sym-yes">&#10003;</span></td>
+                <td class="col-ours"><span class="sym-yes">&#10003;</span></td>
+              </tr>
+              <tr>
+                <td>Indian Context</td>
+                <td id="cmpAltIndia"><span class="sym-yes">&#10003;</span></td>
+                <td class="col-ours"><span class="sym-yes">&#10003;</span></td>
+              </tr>
+              <tr>
+                <td>Plain Language</td>
+                <td id="cmpAltPlain"><span class="sym-mid">Varies</span></td>
+                <td class="col-ours"><span class="sym-yes">&#10003;</span></td>
+              </tr>
+              <tr>
+                <td>No Myths</td>
+                <td id="cmpAltMyths"><span class="sym-yes">&#10003;</span></td>
+                <td class="col-ours"><span class="sym-yes">&#10003;</span></td>
+              </tr>
+              <tr>
+                <td>Verdict</td>
+                <td id="cmpAltVerdict"><div class="cmp-m-verdict-text">Great for a degree. Expensive way to find out you hate statistics.</div></td>
+                <td class="col-ours"><div class="cmp-m-verdict-text">Real science in plain words. 24/7 on your phone.</div></td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </div>
 
@@ -1507,6 +1527,67 @@
       6: ''
     };
     // =================================
+
+    // Mobile comparison chart tab switcher
+    const cmpData = {
+      degree: {
+        name: '3-Year Degree',
+        money: '₹3,00,000+',
+        time: '3 years',
+        struct: '<span class="sym-yes">&#10003;</span>',
+        india: '<span class="sym-yes">&#10003;</span>',
+        plain: '<span class="sym-mid">Varies</span>',
+        myths: '<span class="sym-yes">&#10003;</span>',
+        verdict: '<div class="cmp-m-verdict-text">Great for a degree. Expensive way to find out you hate statistics.</div>'
+      },
+      books: {
+        name: 'Textbooks',
+        money: '₹3,000–₹6,000',
+        time: '6–12 months',
+        struct: '<span class="sym-mid">Dense</span>',
+        india: '<span class="sym-no">&#10007;</span>',
+        plain: '<span class="sym-no">&#10007;</span>',
+        myths: '<span class="sym-yes">&#10003;</span>',
+        verdict: '<div class="cmp-m-verdict-text">Brilliant cure for insomnia. Terrible if you wanted plain English.</div>'
+      },
+      reels: {
+        name: 'YouTube & Reels',
+        money: 'Free',
+        time: 'Endless',
+        struct: '<span class="sym-no">&#10007;</span>',
+        india: '<span class="sym-no">&#10007;</span>',
+        plain: '<span class="sym-yes">&#10003;</span>',
+        myths: '<span class="sym-no">&#10007;</span>',
+        verdict: '<div class="cmp-m-verdict-text">3 facts about Freud and 5 ways to diagnose your ex.</div>'
+      },
+      ai: {
+        name: 'AI Chatbots',
+        money: 'Free–₹1,700/mo',
+        time: 'Hit or miss',
+        struct: '<span class="sym-no">&#10007;</span>',
+        india: '<span class="sym-mid">Generic</span>',
+        plain: '<span class="sym-yes">&#10003;</span>',
+        myths: '<span class="sym-no">&#10007;</span>',
+        verdict: '<div class="cmp-m-verdict-text">Confident, polite, and occasionally invents the psychology.</div>'
+      }
+    };
+
+    document.querySelectorAll('.cmp-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.cmp-tab').forEach(t => { t.classList.remove('active'); t.setAttribute('aria-selected', 'false'); });
+        tab.classList.add('active');
+        tab.setAttribute('aria-selected', 'true');
+        const d = cmpData[tab.dataset.alt];
+        document.getElementById('cmpAltName').textContent = d.name;
+        document.getElementById('cmpAltMoney').textContent = d.money;
+        document.getElementById('cmpAltTime').textContent = d.time;
+        document.getElementById('cmpAltStruct').innerHTML = d.struct;
+        document.getElementById('cmpAltIndia').innerHTML = d.india;
+        document.getElementById('cmpAltPlain').innerHTML = d.plain;
+        document.getElementById('cmpAltMyths').innerHTML = d.myths;
+        document.getElementById('cmpAltVerdict').innerHTML = d.verdict;
+      });
+    });
 
     // Scroll reveal animations
     const observer = new IntersectionObserver((entries) => {
