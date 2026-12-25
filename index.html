@@ -133,17 +133,17 @@
     .eyebrow {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      font-size: 11.5px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
+      gap: 6px;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
       color: var(--accent);
-      background: var(--accent-soft);
-      border: 1px solid rgba(110, 29, 43, 0.12);
-      padding: 6px 14px;
+      background: transparent;
+      border: 1px solid rgba(110, 29, 43, 0.22);
+      padding: 4px 10px;
       border-radius: 999px;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
     }
 
     h1, h2, h3 { line-height: 1.12; letter-spacing: -0.025em; }
@@ -209,11 +209,11 @@
       margin-bottom: 10px;
     }
     .hero h1 em {
-      font-family: 'Instrument Serif', Georgia, serif;
-      font-style: italic;
-      font-weight: 400;
+      font-family: inherit;
+      font-style: normal;
+      font-weight: 800;
       color: var(--accent);
-      font-size: 1.08em;
+      font-size: 1em;
     }
     .price-anchor {
       font-size: clamp(16px, 1.9vw, 19px);
@@ -434,8 +434,69 @@
       text-align: left;
       font-weight: 700;
       color: var(--ink);
-      min-width: 165px;
+      min-width: 150px;
       background: #FCFAF6;
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      box-shadow: 2px 0 6px rgba(28, 22, 21, 0.04);
+    }
+    @media (max-width: 779px) {
+      .table-scroll { display: none; }
+      .scroll-hint { display: none; }
+    }
+    .cmp-mobile {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    @media (min-width: 780px) {
+      .cmp-mobile { display: none; }
+    }
+    .cmp-m-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .cmp-m-card.ours {
+      background: linear-gradient(135deg, var(--accent) 0%, #521420 100%);
+      color: #fff;
+      border-color: transparent;
+    }
+    .cmp-m-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--line);
+    }
+    .cmp-m-card.ours .cmp-m-head { border-bottom-color: rgba(255,255,255,0.22); }
+    .cmp-m-title { font-size: 16px; font-weight: 800; }
+    .cmp-m-price { font-size: 12.5px; font-weight: 700; color: var(--gold); }
+    .cmp-m-card.ours .cmp-m-price { color: #FCEACA; }
+    .cmp-m-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 12px;
+      font-size: 12.5px;
+      margin-bottom: 10px;
+    }
+    .cmp-m-item { display: flex; justify-content: space-between; align-items: center; color: var(--muted); }
+    .cmp-m-card.ours .cmp-m-item { color: rgba(255,255,255,0.9); }
+    .cmp-m-verdict {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      padding-top: 8px;
+      border-top: 1px dashed var(--line);
+    }
+    .cmp-m-card.ours .cmp-m-verdict {
+      color: #FCEACA;
+      border-top-color: rgba(255,255,255,0.25);
     }
     .cmp-table thead th {
       font-size: 13.5px;
@@ -1111,6 +1172,79 @@
         </table>
       </div>
       <div class="scroll-hint">Swipe sideways to compare &rarr;</div>
+
+      <!-- Mobile-friendly zero-scroll comparison -->
+      <div class="cmp-mobile">
+        <div class="cmp-m-card">
+          <div class="cmp-m-head">
+            <span class="cmp-m-title">3-Year Degree</span>
+            <span class="cmp-m-price">₹3,00,000+ &middot; 3 yrs</span>
+          </div>
+          <div class="cmp-m-grid">
+            <div class="cmp-m-item"><span>Structured</span><span class="sym-yes">&#10003;</span></div>
+            <div class="cmp-m-item"><span>Indian context</span><span class="sym-yes">&#10003;</span></div>
+            <div class="cmp-m-item"><span>Plain language</span><span class="sym-mid">Varies</span></div>
+            <div class="cmp-m-item"><span>No myths</span><span class="sym-yes">&#10003;</span></div>
+          </div>
+          <div class="cmp-m-verdict">Great if you want a degree. Expensive way to find out you hate statistics.</div>
+        </div>
+
+        <div class="cmp-m-card">
+          <div class="cmp-m-head">
+            <span class="cmp-m-title">Textbooks</span>
+            <span class="cmp-m-price">₹3,000&ndash;₹6,000 &middot; 6&ndash;12 mos</span>
+          </div>
+          <div class="cmp-m-grid">
+            <div class="cmp-m-item"><span>Structured</span><span class="sym-mid">Dense</span></div>
+            <div class="cmp-m-item"><span>Indian context</span><span class="sym-no">&#10007;</span></div>
+            <div class="cmp-m-item"><span>Plain language</span><span class="sym-no">&#10007;</span></div>
+            <div class="cmp-m-item"><span>No myths</span><span class="sym-yes">&#10003;</span></div>
+          </div>
+          <div class="cmp-m-verdict">Brilliant cure for insomnia. Terrible if you wanted plain English.</div>
+        </div>
+
+        <div class="cmp-m-card">
+          <div class="cmp-m-head">
+            <span class="cmp-m-title">YouTube &amp; Reels</span>
+            <span class="cmp-m-price">Free &middot; Endless</span>
+          </div>
+          <div class="cmp-m-grid">
+            <div class="cmp-m-item"><span>Structured</span><span class="sym-no">&#10007;</span></div>
+            <div class="cmp-m-item"><span>Indian context</span><span class="sym-no">&#10007;</span></div>
+            <div class="cmp-m-item"><span>Plain language</span><span class="sym-yes">&#10003;</span></div>
+            <div class="cmp-m-item"><span>No myths</span><span class="sym-no">&#10007;</span></div>
+          </div>
+          <div class="cmp-m-verdict">3 facts about Freud and 5 ways to diagnose your ex.</div>
+        </div>
+
+        <div class="cmp-m-card">
+          <div class="cmp-m-head">
+            <span class="cmp-m-title">AI Chatbots</span>
+            <span class="cmp-m-price">Free&ndash;₹1,700/mo</span>
+          </div>
+          <div class="cmp-m-grid">
+            <div class="cmp-m-item"><span>Structured</span><span class="sym-no">&#10007;</span></div>
+            <div class="cmp-m-item"><span>Indian context</span><span class="sym-mid">Generic</span></div>
+            <div class="cmp-m-item"><span>Plain language</span><span class="sym-yes">&#10003;</span></div>
+            <div class="cmp-m-item"><span>No myths</span><span class="sym-no">&#10007;</span></div>
+          </div>
+          <div class="cmp-m-verdict">Confident, polite, and occasionally invents the psychology.</div>
+        </div>
+
+        <div class="cmp-m-card ours">
+          <div class="cmp-m-head">
+            <span class="cmp-m-title">Psychology for Everyone</span>
+            <span class="cmp-m-price">₹2,999 &middot; 8 hrs</span>
+          </div>
+          <div class="cmp-m-grid">
+            <div class="cmp-m-item"><span>Structured</span><span class="sym-yes" style="background:#fff;color:#6E1D2B;">&#10003;</span></div>
+            <div class="cmp-m-item"><span>Indian context</span><span class="sym-yes" style="background:#fff;color:#6E1D2B;">&#10003;</span></div>
+            <div class="cmp-m-item"><span>Plain language</span><span class="sym-yes" style="background:#fff;color:#6E1D2B;">&#10003;</span></div>
+            <div class="cmp-m-item"><span>No myths</span><span class="sym-yes" style="background:#fff;color:#6E1D2B;">&#10003;</span></div>
+          </div>
+          <div class="cmp-m-verdict">Real science in plain words. Open 24/7 on your phone.</div>
+        </div>
+      </div>
 
       <p class="math-line reveal">38 lessons. ₹2,999 total. That is ₹79 per lesson. Less than a cup of caf&eacute; coffee, and it actually keeps you awake.</p>
     </div>
